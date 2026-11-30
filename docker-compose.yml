@@ -1,21 +1,19 @@
-version: "3.8"
-
 services:
   db:
     image: mysql:8.0
     container_name: campus-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_ROOT_PASSWORD: ${DB_PWD}
       MYSQL_DATABASE: campus_market
       TZ: Asia/Shanghai
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci
     ports:
-      - "3307:3306"
+      - "3308:3306"
     volumes:
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
       - mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p123456"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PWD}"]
       interval: 5s
       timeout: 3s
       retries: 15
@@ -30,7 +28,7 @@ services:
       DB_PORT: "3306"
       DB_NAME: campus_market
       DB_USERNAME: root
-      DB_PASSWORD: 123456
+      DB_PASSWORD: ${DB_PWD}
       DB_URL: "jdbc:mysql://db:3306/campus_market?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
       JAVA_OPTS: "-Dfile.encoding=UTF-8"
     depends_on:
