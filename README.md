@@ -50,10 +50,9 @@ com.campus.market
 
 ## 配对部署验证
 
-> 本项目已由【搭档姓名】在【搭档环境：OS/JDK/Tomcat9/MySQL8】中独立部署成功。
-> 证据：见搭档仓库 `docs/peer-deploy-record.md` / issue 链接 / 截图。
-
-（部署完成后请补充搭档姓名、环境与证据链接。）
+> 本项目已由黄楚航在 Windows / JDK8 / Tomcat9.0.116 / MySQL8.0.46 环境中独立部署成功。
+>
+> 证据：实验七图 7-1、图 7-2 与双向部署确认表；搭档仓库 https://github.com/HuangChuHang811/JiaXiao-System （issues 入口：https://github.com/HuangChuHang811/JiaXiao-System/issues ，当前无公开 issue；部署指南：https://github.com/HuangChuHang811/JiaXiao-System#详细部署指南）。
 
 ## AI 使用说明
 
