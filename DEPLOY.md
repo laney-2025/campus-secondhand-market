@@ -32,12 +32,12 @@ MySQL 容器首次启动时会自动执行 `./sql/init.sql`（通过 compose 的
 
 ```bash
 docker-compose up -d db
-docker exec -i campus-mysql mysql -uroot -p123456 campus_market < sql/init.sql
+docker exec -i campus-mysql mysql -uroot -p${DB_PWD} campus_market < sql/init.sql
 ```
 
 ### 本地方式
 ```bash
-mysql -uroot -p123456 < sql/init.sql
+mysql -uroot -p${DB_PWD} < sql/init.sql
 ```
 
 ## 4. 启动命令
@@ -60,7 +60,7 @@ docker-compose up -d --build
 http://<服务器IP>:8080/campus-market/login.jsp
 ```
 
-- 测试账号：`seller` / `buyer`，密码均为 `123456`
+- 测试账号：`seller` / `buyer`，登录口令见登录页提示或实验报告
 - 健康检查：`http://<服务器IP>:8080/campus-market/health.jsp`
 - 命令行验证：
 ```bash

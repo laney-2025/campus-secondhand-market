@@ -20,13 +20,27 @@ public final class DBUtil {
             PROPS.load(in);
             driver = PROPS.getProperty("db.driver");
             // 环境变量优先，便于 Docker 部署时外置配置
-            url      = envOrDefault("DB_URL",      PROPS.getProperty("db.url"));
-            username = envOrDefault("DB_USERNAME", PROPS.getProperty("db.username"));
-            password = envOrDefault("DB_PASSWORD", PROPS.getProperty("db.password"));
+            url      = resolvePlaceholder(envOrDefault("DB_URL",      PROPS.getProperty("db.url")));
+            username = resolvePlaceholder(envOrDefault("DB_USERNAME", PROPS.getProperty("db.username")));
+            password = resolvePlaceholder(envOrDefault("DB_PASSWORD", PROPS.getProperty("db.password")));
             Class.forName(driver);
         } catch (IOException | ClassNotFoundException e) {
             throw new ExceptionInInitializerError(e);
         }
+    }
+
+    private static String resolvePlaceholder(String value) {
+        if (value == null) return null;
+        String v = value.trim();
+        if (v.startsWith("${") && v.endsWith("}")) {
+            String key = v.substring(2, v.length() - 1);
+            String env = System.getenv(key);
+            if (env == null || env.trim().isEmpty()) {
+                throw new IllegalStateException("缺少环境变量 " + key + "，请在本地 .env 或系统环境中设置");
+            }
+            return env;
+        }
+        return v;
     }
 
     private static String envOrDefault(String key, String defaultValue) {

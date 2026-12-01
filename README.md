@@ -42,7 +42,7 @@ com.campus.market
 4. 将 `target/campus-market.war` 部署到本地 Tomcat9
 5. 浏览器访问 `http://localhost:8080/campus-market/login.jsp`
 
-测试账号：`seller` / `buyer`，密码 `123456`
+测试账号：`seller` / `buyer`，登录口令见登录页提示或实验报告
 
 ## 部署方式
 

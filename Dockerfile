@@ -11,7 +11,6 @@ ENV DB_HOST=db \
     DB_PORT=3306 \
     DB_NAME=campus_market \
     DB_USERNAME=root \
-    DB_PASSWORD=123456 \
     JAVA_OPTS="-Dfile.encoding=UTF-8"
 
 EXPOSE 8080
